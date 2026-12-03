@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport para layout mobile-first (CA17) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TESTE: noindex até a validação do P9 e a aprovação do humano (decisão 9 / D3). Remover antes da publicação. -->
+  <meta name="robots" content="noindex">
+  <title>Clínica TOQ</title>
+  <!-- Ícone vazio: evita erro 404 de favicon sem carregar recurso externo -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <h1>Clínica TOQ</h1>
+    <p class="subtitulo">A Clínica do Movimento</p>
+  </header>
+
+  <main>
+
+    <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2) -->
+    <section class="servicos" aria-labelledby="titulo-fisioterapia">
+      <article class="bloco">
+        <h2 id="titulo-fisioterapia">Fisioterapia</h2>
+        <p>Atendimento de fisioterapia na Clínica TOQ.</p>
+      </article>
+
+      <article class="bloco">
+        <h2>Pilates</h2>
+        <p>Aulas em grupo.</p>
+      </article>
+
+      <article class="bloco" data-pendencia="P9">
+        <h2>Ondas de choque</h2>
+        <p>Indicadas após avaliação profissional para:</p>
+        <ul>
+          <li>fascite plantar;</li>
+          <li>bursite;</li>
+          <li>epicondilite;</li>
+          <li>tendinopatias;</li>
+          <li>algumas lesões meniscais.</li>
+        </ul>
+        <!-- Texto provisório, pendente de validação jurídica (P9). CA6 -->
+        <p class="aviso" data-pendencia="P9">A indicação de ondas de choque depende de avaliação profissional prévia.</p>
+      </article>
+    </section>
+
+    <!-- Contato (CA7 a CA13) -->
+    <section class="contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+
+      <dl class="dados">
+        <dt>Endereço</dt>
+        <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
+
+        <dt>Horário de funcionamento</dt>
+        <dd>07h00 às 19h00</dd>
+
+        <dt>Telefone</dt>
+        <dd><a href="tel:+5519999915588">(19) 99991-5588</a></dd>
+      </dl>
+
+      <div class="acoes">
+        <a class="botao" href="tel:+5519999915588">Ligar</a>
+        <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <p class="instagram">
+        Instagram oficial:
+        <a href="https://www.instagram.com/clinicatoq/" target="_blank" rel="noopener noreferrer">@clinicatoq</a>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Aviso geral de saúde (CA12). Texto provisório, pendente de validação jurídica (P9). -->
+  <footer class="rodape" data-pendencia="P9">
+    <p>Os serviços desta página dependem de avaliação profissional. As informações aqui apresentadas não substituem a consulta com um profissional de saúde.</p>
+  </footer>
+
+</body>
+</html>
