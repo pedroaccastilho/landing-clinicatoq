@@ -1,0 +1,24 @@
+# Esteira de CI da landing page da Clínica TOQ.
+# Roda em PRs e em pushes para branches de trabalho (não para o main).
+# A PR só segue para revisão humana com este job verde.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checar-pagina:
+    name: Checagens da página
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Rodar checagens automatizadas (CA11, CA14, CA15, decisão 2, idioma)
+        run: bash scripts/checar-pagina.sh
