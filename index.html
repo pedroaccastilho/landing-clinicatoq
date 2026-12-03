@@ -13,23 +13,34 @@
 </head>
 <body>
 
-  <header class="cabecalho">
-    <h1>Clínica TOQ</h1>
-    <p class="subtitulo">A Clínica do Movimento</p>
+  <!-- Cabeçalho fixo e compacto com as ações de contato (CA19, CA20, CA22). Só CSS, sem JavaScript. -->
+  <header class="barra-topo">
+    <p class="marca">Clínica TOQ</p>
+    <nav class="acoes-topo" aria-label="Contato rápido">
+      <a class="botao botao-compacto" href="tel:+5519999915588">Telefone</a>
+      <a class="botao botao-compacto" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
   </header>
 
   <main>
+
+    <!-- Abertura: nome em texto, sem logo (CA22); subtítulo mantido (CA1). Textos novos: ver docs/registro-revisao-textos.md -->
+    <section class="abertura">
+      <h1>Clínica TOQ</h1>
+      <p class="subtitulo">A Clínica do Movimento</p>
+      <p class="apresentacao">Fisioterapia, pilates e ondas de choque em Mogi Mirim - SP.</p>
+    </section>
 
     <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2) -->
     <section class="servicos" aria-labelledby="titulo-fisioterapia">
       <article class="bloco">
         <h2 id="titulo-fisioterapia">Fisioterapia</h2>
-        <p>Atendimento de fisioterapia na Clínica TOQ.</p>
+        <p>Atendimento de fisioterapia na Clínica TOQ, em Mogi Mirim - SP.</p>
       </article>
 
       <article class="bloco">
         <h2>Pilates</h2>
-        <p>Aulas em grupo.</p>
+        <p>Aulas de pilates em grupo na Clínica TOQ.</p>
       </article>
 
       <article class="bloco" data-pendencia="P9">
@@ -47,7 +58,7 @@
       </article>
     </section>
 
-    <!-- Contato (CA7 a CA13) -->
+    <!-- Contato (CA7 a CA13, CA19). Mesmos valores do cabeçalho. -->
     <section class="contato" aria-labelledby="titulo-contato">
       <h2 id="titulo-contato">Contato</h2>
 
@@ -63,7 +74,7 @@
       </dl>
 
       <div class="acoes">
-        <a class="botao" href="tel:+5519999915588">Ligar</a>
+        <a class="botao" href="tel:+5519999915588">Telefone</a>
         <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
 

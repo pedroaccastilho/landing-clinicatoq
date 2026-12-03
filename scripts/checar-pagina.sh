@@ -80,6 +80,34 @@ else
   falha "esperado ao menos 3 marcações P9, encontrado $P9_COUNT"
 fi
 
+# CA19: ações "Telefone" e "WhatsApp" aparecem ao menos duas vezes (cabeçalho e contato)
+TEL_ACOES=$(grep -o ">Telefone</a>" "$PAGINA" | wc -l | tr -d ' ')
+WA_ACOES=$(grep -o ">WhatsApp</a>" "$PAGINA" | wc -l | tr -d ' ')
+if [ "$TEL_ACOES" -ge 2 ] && [ "$WA_ACOES" -ge 2 ]; then
+  ok "CA19: ações Telefone ($TEL_ACOES) e WhatsApp ($WA_ACOES)"
+else
+  falha "CA19: esperado ao menos 2 ações Telefone e 2 WhatsApp, encontrado $TEL_ACOES e $WA_ACOES"
+fi
+
+# CA18: cores e fontes só no bloco :root de styles.css (troca em um único ponto)
+# Remove o bloco :root e procura cor literal ou fonte literal no restante
+RESTO_CSS=$(sed '/^:root {/,/^}/d' styles.css)
+if echo "$RESTO_CSS" | grep -n -E "#[0-9a-fA-F]{3,8}([^0-9a-fA-F]|$)|rgba?\(|hsla?\(" >/dev/null; then
+  falha "CA18: cor literal fora do bloco :root de styles.css"
+  echo "$RESTO_CSS" | grep -n -E "#[0-9a-fA-F]{3,8}([^0-9a-fA-F]|$)|rgba?\(|hsla?\("
+elif echo "$RESTO_CSS" | grep -n "font-family:" | grep -v "var(--" >/dev/null; then
+  falha "CA18: font-family literal fora do bloco :root de styles.css"
+else
+  ok "CA18: cores e fontes só no bloco :root"
+fi
+
+# CA23: registro de revisão de textos existe no repositório
+if [ -f "docs/registro-revisao-textos.md" ]; then
+  ok "CA23: registro de revisão de textos presente"
+else
+  falha "CA23: docs/registro-revisao-textos.md não encontrado"
+fi
+
 echo ""
 if [ "$FALHAS" -eq 0 ]; then
   echo "Todas as checagens passaram."
