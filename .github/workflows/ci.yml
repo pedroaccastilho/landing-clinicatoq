@@ -20,5 +20,5 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
-      - name: Rodar checagens automatizadas (CA11, CA14, CA15, decisão 2, idioma)
+      - name: Rodar checagens automatizadas (CA11, CA14, CA15, CA18, CA19, CA23, decisão 2, idioma)
         run: bash scripts/checar-pagina.sh
