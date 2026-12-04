@@ -1,30 +1,40 @@
-/* Clínica TOQ: folha de estilo única, desenho de interface v6 (CA17).
+/* Clínica TOQ: folha de estilo única, desenho de interface v9 (TOQ-DEM-003) (CA17).
    Sem fontes externas, sem JavaScript, sem animação.
 
    ==========================================================================
-   TOKENS (CA18)
+   TOKENS (CA18, CA30, CA41)
    ==========================================================================
-   Cores: paleta informada como aprovada pelo humano (2026-12-04). Aguarda
-   confirmação do CMO (registro em aprovacao-humano).
-   Tipografia: pilha do sistema, pesos 400, 600 e 700. Informada como
-   aprovada pelo humano; aguarda confirmação do CMO.
+   Cores: direção A (acento terroso). Paleta aprovada pelo humano em 2026-12-04.
+   Tipografia: Montserrat (SIL OFL 1.1), aprovada pelo humano em 2026-12-04.
+   O arquivo da fonte e o OFL.txt ficam em fonts/.
    Trocar valores SOMENTE neste bloco :root. Nenhuma cor ou fonte literal
    deve aparecer fora dele (o script checar-pagina.sh verifica isso).
 */
+
+/* Montserrat, variável (100 a 900), servida do próprio repositório */
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Cores */
   --cor-fundo: #ffffff;
   --cor-texto: #000000;
-  --cor-acao: #000000;
-  --cor-acao-texto: #ffffff;
+  --cor-acento: #672c1b;
+  --cor-acento-hover: #521f13;
+  --cor-acento-ativo: #3f1710;
+  --cor-acento-texto: #ffffff;
   --cor-foco: #000000;
   --cor-texto-secundario: #595959;
   --cor-superficie: #f2f2f2;
   --cor-borda-aviso: #595959;
 
   /* Tipografia */
-  --fonte-texto: system-ui, "Segoe UI", Arial, sans-serif;
+  --fonte-texto: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
   --fonte-titulo: var(--fonte-texto);
 
   /* Altura do cabeçalho fixo: 96 px no celular, 72 px a partir de 720 px */
@@ -96,7 +106,7 @@ section[id] {
   padding: 2px 0;
 }
 
-/* Botões de contato: fundo sólido, único elemento de destaque de cor */
+/* Botões de contato: fundo de acento, único elemento de fundo colorido (CA35) */
 .botao {
   display: flex;
   flex: 1 1 0;
@@ -106,8 +116,8 @@ section[id] {
   padding: 8px 12px;
   border: 0;
   border-radius: 0;
-  background: var(--cor-acao);
-  color: var(--cor-acao-texto);
+  background: var(--cor-acento);
+  color: var(--cor-acento-texto);
   text-decoration: none;
   font-family: var(--fonte-titulo);
   font-weight: 600;
@@ -115,9 +125,12 @@ section[id] {
   line-height: 1.3;
 }
 
-/* Hover: fundo passa para o cinza da paleta */
 .botao:hover {
-  background: var(--cor-texto-secundario);
+  background: var(--cor-acento-hover);
+}
+
+.botao:active {
+  background: var(--cor-acento-ativo);
 }
 
 /* ---------- Conteúdo ---------- */
@@ -140,14 +153,22 @@ main {
 h1,
 h2 {
   font-family: var(--fonte-titulo);
-  color: var(--cor-texto);
   line-height: 1.2;
 }
 
+/* h1 em acento (CA35) */
 .abertura h1 {
   margin: 0;
+  color: var(--cor-acento);
   font-size: 32px;
   font-weight: 700;
+}
+
+h2 {
+  margin: 0 0 8px;
+  color: var(--cor-texto);
+  font-size: 24px;
+  font-weight: 600;
 }
 
 .subtitulo {
@@ -161,13 +182,7 @@ h2 {
   margin: 16px auto 0;
 }
 
-h2 {
-  margin: 0 0 8px;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-/* Fachada (CA26): proporção fixa 305 : 406, sem ampliar além de 110% (336 px) */
+/* Fachada HD (CA34): proporção 3 : 4, sem ampliar além de 110% (336 px) */
 .fachada {
   margin: 24px 0 0;
 }
@@ -177,28 +192,13 @@ h2 {
   width: 100%;
   max-width: 336px;
   margin: 0 auto;
-  aspect-ratio: 305 / 406;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 
 .fachada-caixa > img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-/* Selo D-F2: logo sobre placa branca de 8 px, no canto superior direito */
-.selo {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 8px;
-  background: var(--cor-fundo);
-}
-
-.selo img {
-  display: block;
-  width: 48px;
   height: auto;
 }
 
@@ -209,8 +209,10 @@ h2 {
   grid-template-columns: 1fr;
 }
 
+/* Borda de destaque de serviço em acento (CA35) */
 .bloco {
   background: var(--cor-superficie);
+  border-left: 4px solid var(--cor-acento);
   padding: 16px;
 }
 
@@ -223,7 +225,7 @@ h2 {
   padding-left: 20px;
 }
 
-/* Aviso CA28: bloco de destaque com borda */
+/* Aviso CA28: bloco de destaque com borda cinza */
 .aviso {
   margin: 12px 0 0 !important;
   padding: 12px;
@@ -306,7 +308,7 @@ a {
   margin-right: auto;
 }
 
-/* ---------- Foco visível (sem remover contorno) ---------- */
+/* ---------- Foco visível, 3 px preto (CA38) ---------- */
 :focus-visible {
   outline: 3px solid var(--cor-foco);
   outline-offset: 2px;
@@ -343,6 +345,10 @@ a {
     font-size: 36px;
   }
 
+  h2 {
+    font-size: 28px;
+  }
+
   .abertura {
     padding-top: 24px;
   }
@@ -366,6 +372,11 @@ a {
 
   .acoes .botao {
     width: auto;
+  }
+
+  /* Fachada em tamanho nativo (305 px) a partir de 720 px */
+  .fachada-caixa {
+    max-width: 305px;
   }
 }
 
@@ -419,12 +430,5 @@ a {
 
   .acoes .botao {
     width: 240px;
-  }
-}
-
-/* Fachada em tamanho nativo (305 px) a partir de 720 px, conforme a v7 */
-@media (min-width: 720px) {
-  .fachada-caixa {
-    max-width: 305px;
   }
 }
