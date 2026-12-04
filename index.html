@@ -13,103 +13,123 @@
 </head>
 <body id="topo">
 
-  <!-- Cabeçalho fixo (CA24, CA50). Logo logo-toq-toq.svg, sem recolorir (CA25). -->
+  <!-- Cabeçalho fixo (CA24, CA50): logo à esquerda e botão só com o ícone do WhatsApp à direita (v8, 16:10).
+       O ícone é decorativo; o nome acessível do botão é "WhatsApp, abre em nova aba" (decisão do CMO). -->
   <header class="cabecalho">
     <a class="logo" href="#topo">
       <img src="assets/logo-toq-toq.svg" alt="Logo da Clínica TOQ" width="147" height="50">
     </a>
-    <nav class="acoes-topo" aria-label="Contato rápido">
-      <a class="botao" href="tel:+5519999915588">Telefone</a>
-      <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
-    </nav>
+    <a class="botao botao-icone" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">
+      <img src="assets/icone-whatsapp.svg" alt="" width="28" height="28" aria-hidden="true">
+      <span class="sr-only">WhatsApp, abre em nova aba</span>
+    </a>
   </header>
 
-  <!-- Hero (CA43, CA51): fachada aprovada em quase tela cheia, fora de <main> para ocupar a largura toda. Título e chamada não são publicados até a validação jurídica (CA47, V5). -->
+  <!-- Hero (CA43, CA51): duas colunas no desktop; texto primeiro, foto depois no celular.
+       A foto é recortada por CSS para esconder "NOSSA CLÍNICA."; o arquivo não é editado.
+       Título do hero (V5): pendente de validação jurídica. Não publicar texto até o jurídico validar. -->
   <section class="hero" aria-label="Apresentação da clínica">
-    <img src="assets/fachada-toq-hd.jpg" alt="Fachada da Clínica TOQ" class="hero-foto" width="1080" height="1440">
     <div class="hero-conteudo">
-      <!-- [título do hero, pendente de validação jurídica]. Não publicar texto até o jurídico validar. -->
+      <!-- [título do hero, pendente de validação jurídica] -->
       <p class="hero-titulo" hidden></p>
-      <!-- Botão do hero leva a WhatsApp, sem agendamento online (T-D1). -->
-      <a class="botao hero-botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+      <!-- Botão do hero abre a conversa no WhatsApp, sem formulário (CA48). O rótulo visível vem do CSS (--rotulo-botao): um único ponto de troca. -->
+      <a class="botao botao-rotulo" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">
+        <img src="assets/icone-whatsapp.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span class="rotulo"></span>
+      </a>
+    </div>
+    <div class="hero-moldura">
+      <img src="assets/fachada-toq-hd.jpg" alt="Fachada da Clínica TOQ" class="hero-foto" width="1080" height="1440">
     </div>
   </section>
 
   <main>
 
     <!-- Abertura: h1 e subtítulo (CA1); texto T1 (CA27). -->
-    <section class="abertura" aria-labelledby="titulo-clinica">
-      <h1 id="titulo-clinica">Clínica TOQ</h1>
-      <p class="subtitulo">A Clínica do Movimento</p>
+    <section class="abertura secao" aria-labelledby="titulo-clinica">
+      <div class="abertura-titulo">
+        <h1 id="titulo-clinica">Clínica TOQ</h1>
+        <p class="subtitulo">A Clínica do Movimento</p>
+      </div>
       <p class="apresentacao">Fisioterapia, pilates e tratamento com ondas de choque em Mogi Mirim. Um espaço para cuidar do seu movimento, com atenção a cada pessoa.</p>
     </section>
 
-    <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2, CA44). Cartões de altura uniforme. -->
-    <section class="servicos revelar" id="servicos" aria-labelledby="titulo-fisioterapia">
-      <article class="bloco">
-        <!-- Ícone de linha de 48 px (V3), arte entregue pelo Designer. Decorativo, aria-hidden. -->
-        <div class="bloco-icone"><img src="assets/icone-fisioterapia.svg" alt="" width="48" height="48" aria-hidden="true"></div>
-        <h2 id="titulo-fisioterapia">Fisioterapia</h2>
-        <p>Atendimento de fisioterapia voltado ao cuidado do movimento e à recuperação. Fale com a clínica para saber como podemos ajudar.</p>
-      </article>
+    <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2). Cartões de altura uniforme, conteúdo no topo (CA44). -->
+    <section class="servicos secao revelar" id="servicos" aria-labelledby="titulo-servicos">
+      <h2 id="titulo-servicos">Serviços</h2>
+      <div class="servicos-grade">
+        <article class="bloco">
+          <!-- Ícone de linha de 48 px (V3). Decorativo. A numeração é só decoração. -->
+          <div class="bloco-icone"><img src="assets/icone-fisioterapia.svg" alt="" width="48" height="48" aria-hidden="true"></div>
+          <span class="bloco-numero" aria-hidden="true">01</span>
+          <h3 id="titulo-fisioterapia">Fisioterapia</h3>
+          <p>Atendimento de fisioterapia voltado ao cuidado do movimento e à recuperação. Fale com a clínica para saber como podemos ajudar.</p>
+        </article>
 
-      <article class="bloco">
-        <div class="bloco-icone"><img src="assets/icone-pilates.svg" alt="" width="48" height="48" aria-hidden="true"></div>
-        <h2 id="titulo-pilates">Pilates</h2>
-        <p>Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo.</p>
-      </article>
+        <article class="bloco">
+          <div class="bloco-icone"><img src="assets/icone-pilates.svg" alt="" width="48" height="48" aria-hidden="true"></div>
+          <span class="bloco-numero" aria-hidden="true">02</span>
+          <h3 id="titulo-pilates">Pilates</h3>
+          <p>Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo.</p>
+        </article>
 
-      <article class="bloco" data-pendencia="P9">
-        <div class="bloco-icone"><img src="assets/icone-ondas-choque.svg" alt="" width="48" height="48" aria-hidden="true"></div>
-        <h2 id="titulo-ondas">Ondas de choque</h2>
-        <p>Tratamento com ondas de choque, indicado para algumas condições musculoesqueléticas.</p>
-        <ul aria-label="Indicações de ondas de choque">
-          <li>fascite plantar;</li>
-          <li>bursite;</li>
-          <li>epicondilite;</li>
-          <li>tendinopatias;</li>
-          <li>algumas lesões meniscais.</li>
-        </ul>
-        <!-- Aviso CA28 (texto aprovado; registro em docs/registro-revisao-textos.md). -->
-        <p class="aviso" data-pendencia="P9">A indicação do tratamento depende de avaliação profissional.</p>
-      </article>
+        <article class="bloco" data-pendencia="P9">
+          <div class="bloco-icone"><img src="assets/icone-ondas-choque.svg" alt="" width="48" height="48" aria-hidden="true"></div>
+          <span class="bloco-numero" aria-hidden="true">03</span>
+          <h3 id="titulo-ondas">Ondas de choque</h3>
+          <p>Tratamento com ondas de choque, indicado para algumas condições musculoesqueléticas.</p>
+          <ul aria-label="Indicações de ondas de choque">
+            <li>fascite plantar;</li>
+            <li>bursite;</li>
+            <li>epicondilite;</li>
+            <li>tendinopatias;</li>
+            <li>algumas lesões meniscais.</li>
+          </ul>
+          <!-- Aviso CA28 (texto aprovado; registro em docs/registro-revisao-textos.md). -->
+          <p class="aviso" data-pendencia="P9">A indicação do tratamento depende de avaliação profissional.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Faixa de destaque (CA45, CR opção b): fundo de acento, botão branco. A chamada não é publicada até a validação jurídica (CA47, V5). -->
-    <section class="faixa revelar" aria-label="Chamada para contato">
-      <!-- [chamada, pendente de validação jurídica]. Não publicar texto até o jurídico validar. -->
-      <p class="faixa-chamada" hidden></p>
-      <a class="botao-faixa" href="tel:+5519999915588">Telefone</a>
+    <!-- Faixa de destaque (CA45, CA51): bloco de fundo de acento alinhado à largura do conteúdo, botão branco com ícone e rótulo.
+         A chamada (V5) não é publicada até a validação jurídica (CA47). -->
+    <section class="faixa-secao secao revelar" aria-label="Chamada para contato">
+      <div class="faixa">
+        <!-- [chamada, pendente de validação jurídica] -->
+        <p class="faixa-chamada" hidden></p>
+        <a class="botao botao-rotulo botao-faixa" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icone-whatsapp-acento.svg" alt="" width="28" height="28" aria-hidden="true">
+          <span class="rotulo"></span>
+        </a>
+      </div>
     </section>
 
-    <!-- Contato (CA7 a CA13, CA19). Mesmos valores do cabeçalho. -->
-    <section class="contato revelar" id="contato" aria-labelledby="titulo-contato">
-      <h2 id="titulo-contato">Contato</h2>
-      <p class="apresentacao-contato">Converse com a equipe pelo telefone ou pelo WhatsApp.</p>
+    <!-- Contato (CA13, CA48): contato só pelo WhatsApp. O número de telefone saiu da página (decisão do humano, via CMO).
+         Texto T6: pendente de validação jurídica (V14). Não publicar o T6 antigo, que citava telefone. -->
+    <section class="contato secao revelar" id="contato" aria-labelledby="titulo-contato">
+      <div class="contato-texto">
+        <h2 id="titulo-contato">Contato</h2>
+        <!-- [T6, pendente de validação jurídica: sem menção a telefone] -->
+        <p class="apresentacao-contato" hidden></p>
+        <a class="botao botao-rotulo" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icone-whatsapp.svg" alt="" width="28" height="28" aria-hidden="true">
+          <span class="rotulo"></span>
+        </a>
+      </div>
 
-      <div class="contato-grid">
-        <div class="contato-info">
-          <dl class="dados">
-            <dt>Endereço</dt>
-            <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
+      <div class="ficha">
+        <dl class="dados">
+          <dt>Endereço</dt>
+          <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
 
-            <dt>Horário de funcionamento</dt>
-            <dd>07h00 às 19h00</dd>
+          <dt>Horário de funcionamento</dt>
+          <dd>07h00 às 19h00</dd>
+        </dl>
 
-            <dt>Telefone</dt>
-            <dd><a href="tel:+5519999915588">(19) 99991-5588</a></dd>
-          </dl>
-
-          <p class="instagram">
-            Instagram oficial:
-            <a href="https://www.instagram.com/clinicatoq/" target="_blank" rel="noopener noreferrer">@clinicatoq<span class="sr-only"> (abre em nova aba)</span></a>
-          </p>
-        </div>
-
-        <div class="acoes">
-          <a class="botao" href="tel:+5519999915588">Telefone</a>
-          <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
-        </div>
+        <p class="instagram">
+          Instagram oficial:
+          <a href="https://www.instagram.com/clinicatoq/" target="_blank" rel="noopener noreferrer">@clinicatoq<span class="sr-only"> (abre em nova aba)</span></a>
+        </p>
       </div>
     </section>
 
