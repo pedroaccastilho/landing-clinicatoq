@@ -43,10 +43,11 @@ fi
 TAGS_IMG=$(grep -o -i -E "<img[^>]*>|<picture|<svg" "$PAGINA" | wc -l | tr -d ' ')
 LOGO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt="Logo da Clínica TOQ"' "$PAGINA")
 FACHADA_OK=$(grep -c -E '<img src="assets/fachada-toq-hd\.jpg" alt="Fachada da Clínica TOQ"' "$PAGINA")
-if [ "$TAGS_IMG" -eq 2 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ]; then
-  ok "CA15/CA25/CA26/CA34: só logo e fachada HD, sem selo"
+ICONES_OK=$(grep -c -E '<img src="assets/icone-(fisioterapia|pilates|ondas-choque).svg" alt="" width="48" height="48" aria-hidden="true">' "$PAGINA")
+if [ "$TAGS_IMG" -eq 5 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ] && [ "$ICONES_OK" -eq 3 ]; then
+  ok "CA15/CA25/CA26/CA34/V3: logo, fachada HD e três ícones de linha 48 px"
 else
-  falha "CA15/CA25/CA26/CA34: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK)"
+  falha "CA15/CA25/CA26/CA34/V3: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK, ícones: $ICONES_OK)"
 fi
 
 # Decisão 2: nenhum recurso externo carregado pelo navegador
