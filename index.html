@@ -9,8 +9,6 @@
   <title>Clínica TOQ</title>
   <!-- Ícone vazio: evita erro 404 de favicon sem carregar recurso externo -->
   <link rel="icon" href="data:,">
-  <!-- Marca o documento como "com JavaScript" para a animação ao rolar (V4). Sem JS, todo o conteúdo fica visível. -->
-  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="topo">
@@ -47,7 +45,7 @@
     </section>
 
     <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2, CA44). Cartões de altura uniforme. -->
-    <section class="servicos revelar" id="servicos" aria-labelledby="titulo-fisioterapia">
+    <section class="servicos" id="servicos" aria-labelledby="titulo-fisioterapia">
       <article class="bloco">
         <!-- Espaço fixo de 48 px para o ícone de linha (V3). Arte ainda não fornecida: nenhuma imagem aqui. -->
         <div class="bloco-icone" aria-hidden="true"></div>
@@ -78,14 +76,14 @@
     </section>
 
     <!-- Faixa de destaque (CA45, CR opção b): fundo de acento, botão branco. A chamada não é publicada até a validação jurídica (CA47, V5). -->
-    <section class="faixa revelar" aria-label="Chamada para contato">
+    <section class="faixa" aria-label="Chamada para contato">
       <!-- [chamada, pendente de validação jurídica]. Não publicar texto até o jurídico validar. -->
       <p class="faixa-chamada" hidden></p>
       <a class="botao-faixa" href="tel:+5519999915588">Telefone</a>
     </section>
 
     <!-- Contato (CA7 a CA13, CA19). Mesmos valores do cabeçalho. -->
-    <section class="contato revelar" id="contato" aria-labelledby="titulo-contato">
+    <section class="contato" id="contato" aria-labelledby="titulo-contato">
       <h2 id="titulo-contato">Contato</h2>
       <p class="apresentacao-contato">Converse com a equipe pelo telefone ou pelo WhatsApp.</p>
 
@@ -123,26 +121,6 @@
   </footer>
 
 
-  <!-- Animação ao rolar (V4): cada bloco entra uma única vez, com 16 px de deslocamento e opacidade. Com redução de movimento, aparece direto. -->
-  <script>
-    (function () {
-      var blocos = document.querySelectorAll(".revelar");
-      var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduzir || !("IntersectionObserver" in window)) {
-        for (var i = 0; i < blocos.length; i++) blocos[i].classList.add("visivel");
-        return;
-      }
-      var observador = new IntersectionObserver(function (entradas, obs) {
-        entradas.forEach(function (entrada) {
-          if (entrada.isIntersecting) {
-            entrada.target.classList.add("visivel");
-            obs.unobserve(entrada.target);
-          }
-        });
-      }, { threshold: 0.15 });
-      for (var j = 0; j < blocos.length; j++) observador.observe(blocos[j]);
-    })();
-  </script>
 
 </body>
 </html>
