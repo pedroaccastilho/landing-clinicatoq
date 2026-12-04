@@ -2,36 +2,41 @@
    Sem fontes externas, sem imagens (CA15), sem JavaScript.
 
    ==========================================================================
-   VALORES PROVISÓRIOS DE COR E FONTE (CA18, pendência R1)
+   CORES E FONTES (CA18)
    ==========================================================================
-   Os valores do bloco :root são NEUTROS e não representam a identidade da
-   marca. Não foram extraídos do Instagram nem escolhidos por estilo.
-   Substituir SOMENTE neste bloco, pelos valores do documento de identidade
-   aprovado pelo humano responsável (com data de aprovação). Nenhuma cor ou
-   fonte deve aparecer fora do :root (o script checar-pagina.sh verifica isso).
+   Cores: paleta aprovada pelo humano (quatro cores, valores no :root).
+   Fontes: ainda PROVISÓRIAS (pendência R1 e decisão D2). Usam fontes do sistema.
+   Trocar valores SOMENTE neste bloco :root. Nenhuma cor ou fonte literal deve
+   aparecer fora dele (o script checar-pagina.sh verifica isso).
 */
 
 :root {
   /* Layout */
   --altura-barra: 3.5rem;
 
-  /* PROVISÓRIO (R1): cores */
-  --cor-texto: #222222;
-  --cor-destaque: #555555;
-  --cor-fundo: #f5f5f5;
-  --cor-superficie: #ffffff;
-  --cor-borda: #dddddd;
+  /* Paleta aprovada pelo humano (4 cores): #000000, #FFFFFF, #595959, #F2F2F2 */
+  --cor-preto: #000000;
+  --cor-branco: #ffffff;
+  --cor-cinza: #595959;
+  --cor-cinza-claro: #f2f2f2;
+
+  /* Papéis de cor, usando só a paleta aprovada */
+  --cor-texto: var(--cor-preto);
+  --cor-destaque: var(--cor-cinza);
+  --cor-fundo: var(--cor-cinza-claro);
+  --cor-superficie: var(--cor-branco);
+  --cor-borda: var(--cor-cinza);
   --cor-sombra: rgba(0, 0, 0, 0.08);
-  --cor-link: #333333;
-  --cor-botao: #333333;
-  --cor-botao-hover: #000000;
-  --cor-botao-texto: #ffffff;
-  --cor-cabecalho-fundo: #ffffff;
-  --cor-cabecalho-texto: #222222;
-  --cor-aviso-fundo: #eeeeee;
-  --cor-rodape-fundo: #444444;
-  --cor-rodape-texto: #f5f5f5;
-  --cor-foco: #000000;
+  --cor-link: var(--cor-preto);
+  --cor-botao: var(--cor-preto);
+  --cor-botao-hover: var(--cor-cinza);
+  --cor-botao-texto: var(--cor-branco);
+  --cor-cabecalho-fundo: var(--cor-branco);
+  --cor-cabecalho-texto: var(--cor-preto);
+  --cor-aviso-fundo: var(--cor-cinza-claro);
+  --cor-rodape-fundo: var(--cor-preto);
+  --cor-rodape-texto: var(--cor-branco);
+  --cor-foco: var(--cor-preto);
 
   /* PROVISÓRIO (R1, D2): fontes. Fontes do sistema até a decisão sobre a fonte da marca. */
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
