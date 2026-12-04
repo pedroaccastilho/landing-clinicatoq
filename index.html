@@ -9,11 +9,13 @@
   <title>Clínica TOQ</title>
   <!-- Ícone vazio: evita erro 404 de favicon sem carregar recurso externo -->
   <link rel="icon" href="data:,">
+  <!-- Marca o documento como "com JavaScript" para a animação ao rolar (V4). Sem JS, todo o conteúdo fica visível. -->
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="topo">
 
-  <!-- Cabeçalho fixo (CA24). Logo logo-toq-toq.svg, sem recolorir (CA25, CA33). Só CSS, sem JavaScript. -->
+  <!-- Cabeçalho fixo (CA24, CA50). Logo logo-toq-toq.svg, sem recolorir (CA25). -->
   <header class="cabecalho">
     <a class="logo" href="#topo">
       <img src="assets/logo-toq-toq.svg" alt="Logo da Clínica TOQ" width="147" height="50">
@@ -24,36 +26,43 @@
     </nav>
   </header>
 
+  <!-- Hero (CA43, CA51): fachada aprovada em quase tela cheia, fora de <main> para ocupar a largura toda. Título e chamada não são publicados até a validação jurídica (CA47, V5). -->
+  <section class="hero" aria-label="Apresentação da clínica">
+    <img src="assets/fachada-toq-hd.jpg" alt="Fachada da Clínica TOQ" class="hero-foto" width="1080" height="1440">
+    <div class="hero-conteudo">
+      <!-- [título do hero, pendente de validação jurídica]. Não publicar texto até o jurídico validar. -->
+      <p class="hero-titulo" hidden></p>
+      <!-- Botão do hero leva a WhatsApp, sem agendamento online (T-D1). -->
+      <a class="botao hero-botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+    </div>
+  </section>
+
   <main>
 
-    <!-- Abertura: h1 e subtítulo (CA1); texto T1 (CA27). Fachada HD sem selo (CA26, CA34, DS). -->
+    <!-- Abertura: h1 e subtítulo (CA1); texto T1 (CA27). -->
     <section class="abertura" aria-labelledby="titulo-clinica">
-      <div class="abertura-texto">
-        <h1 id="titulo-clinica">Clínica TOQ</h1>
-        <p class="subtitulo">A Clínica do Movimento</p>
-        <p class="apresentacao">Fisioterapia, pilates e tratamento com ondas de choque em Mogi Mirim. Um espaço para cuidar do seu movimento, com atenção a cada pessoa.</p>
-      </div>
-
-      <figure class="fachada">
-        <div class="fachada-caixa">
-          <img src="assets/fachada-toq-hd.jpg" alt="Fachada da Clínica TOQ" width="1080" height="1440">
-        </div>
-      </figure>
+      <h1 id="titulo-clinica">Clínica TOQ</h1>
+      <p class="subtitulo">A Clínica do Movimento</p>
+      <p class="apresentacao">Fisioterapia, pilates e tratamento com ondas de choque em Mogi Mirim. Um espaço para cuidar do seu movimento, com atenção a cada pessoa.</p>
     </section>
 
-    <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2). Borda de destaque em acento (CA35). -->
-    <section class="servicos" id="servicos" aria-labelledby="titulo-fisioterapia">
+    <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2, CA44). Cartões de altura uniforme. -->
+    <section class="servicos revelar" id="servicos" aria-labelledby="titulo-fisioterapia">
       <article class="bloco">
+        <!-- Espaço fixo de 48 px para o ícone de linha (V3). Arte ainda não fornecida: nenhuma imagem aqui. -->
+        <div class="bloco-icone" aria-hidden="true"></div>
         <h2 id="titulo-fisioterapia">Fisioterapia</h2>
         <p>Atendimento de fisioterapia voltado ao cuidado do movimento e à recuperação. Fale com a clínica para saber como podemos ajudar.</p>
       </article>
 
       <article class="bloco">
+        <div class="bloco-icone" aria-hidden="true"></div>
         <h2 id="titulo-pilates">Pilates</h2>
         <p>Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo.</p>
       </article>
 
       <article class="bloco" data-pendencia="P9">
+        <div class="bloco-icone" aria-hidden="true"></div>
         <h2 id="titulo-ondas">Ondas de choque</h2>
         <p>Tratamento com ondas de choque, indicado para algumas condições musculoesqueléticas.</p>
         <ul aria-label="Indicações de ondas de choque">
@@ -68,8 +77,15 @@
       </article>
     </section>
 
+    <!-- Faixa de destaque (CA45, CR opção b): fundo de acento, botão branco. A chamada não é publicada até a validação jurídica (CA47, V5). -->
+    <section class="faixa revelar" aria-label="Chamada para contato">
+      <!-- [chamada, pendente de validação jurídica]. Não publicar texto até o jurídico validar. -->
+      <p class="faixa-chamada" hidden></p>
+      <a class="botao-faixa" href="tel:+5519999915588">Telefone</a>
+    </section>
+
     <!-- Contato (CA7 a CA13, CA19). Mesmos valores do cabeçalho. -->
-    <section class="contato" id="contato" aria-labelledby="titulo-contato">
+    <section class="contato revelar" id="contato" aria-labelledby="titulo-contato">
       <h2 id="titulo-contato">Contato</h2>
       <p class="apresentacao-contato">Converse com a equipe pelo telefone ou pelo WhatsApp.</p>
 
@@ -105,6 +121,28 @@
   <footer class="rodape" data-pendencia="P9">
     <p>Os serviços desta página dependem de avaliação profissional. As informações aqui apresentadas não substituem a consulta com um profissional de saúde.</p>
   </footer>
+
+
+  <!-- Animação ao rolar (V4): cada bloco entra uma única vez, com 16 px de deslocamento e opacidade. Com redução de movimento, aparece direto. -->
+  <script>
+    (function () {
+      var blocos = document.querySelectorAll(".revelar");
+      var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduzir || !("IntersectionObserver" in window)) {
+        for (var i = 0; i < blocos.length; i++) blocos[i].classList.add("visivel");
+        return;
+      }
+      var observador = new IntersectionObserver(function (entradas, obs) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("visivel");
+            obs.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      for (var j = 0; j < blocos.length; j++) observador.observe(blocos[j]);
+    })();
+  </script>
 
 </body>
 </html>
