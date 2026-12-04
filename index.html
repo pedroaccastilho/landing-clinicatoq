@@ -11,82 +11,101 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="topo">
 
-  <!-- Cabeçalho fixo e compacto com as ações de contato (CA19, CA20, CA22). Só CSS, sem JavaScript. -->
-  <header class="barra-topo">
-    <p class="marca">Clínica TOQ</p>
+  <!-- Cabeçalho fixo (CA24). Logo "TOQ" sem o sinal: logo-toq-toq.svg, aprovado pelo humano (CA25). Só CSS, sem JavaScript. -->
+  <header class="cabecalho">
+    <a class="logo" href="#topo">
+      <img src="assets/logo-toq-toq.svg" alt="Logo da Clínica TOQ" width="147" height="50">
+    </a>
     <nav class="acoes-topo" aria-label="Contato rápido">
-      <a class="botao botao-compacto" href="tel:+5519999915588">Telefone</a>
-      <a class="botao botao-compacto" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="botao" href="tel:+5519999915588">Telefone</a>
+      <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
     </nav>
   </header>
 
   <main>
 
-    <!-- Abertura: nome em texto, sem logo (CA22); subtítulo mantido (CA1). Textos novos: ver docs/registro-revisao-textos.md -->
-    <section class="abertura">
-      <h1>Clínica TOQ</h1>
-      <p class="subtitulo">A Clínica do Movimento</p>
-      <p class="apresentacao">Fisioterapia, pilates e ondas de choque em Mogi Mirim - SP.</p>
+    <!-- Abertura: h1 e subtítulo (CA1); texto T1 (CA27); fachada com o texto "NOSSA CLÍNICA." na foto, sem edição (CA26, R6 resolvido). -->
+    <section class="abertura" aria-labelledby="titulo-clinica">
+      <div class="abertura-texto">
+        <h1 id="titulo-clinica">Clínica TOQ</h1>
+        <p class="subtitulo">A Clínica do Movimento</p>
+        <p class="apresentacao">Fisioterapia, pilates e tratamento com ondas de choque em Mogi Mirim. Um espaço para cuidar do seu movimento, com atenção a cada pessoa.</p>
+      </div>
+
+      <figure class="fachada">
+        <div class="fachada-caixa">
+          <img src="assets/fachada-toq.png" alt="Fachada da Clínica TOQ" width="305" height="406">
+          <!-- Selo D-F2: substitui o ícone do canto da foto, sobre placa branca de 8 px. Decorativo (aria-hidden). -->
+          <span class="selo" aria-hidden="true">
+            <img src="assets/logo-toq-toq.svg" alt="" width="48" height="16">
+          </span>
+        </div>
+      </figure>
     </section>
 
     <!-- Serviços: ordem Fisioterapia, Pilates, Ondas de choque (CA2) -->
-    <section class="servicos" aria-labelledby="titulo-fisioterapia">
+    <section class="servicos" id="servicos" aria-labelledby="titulo-fisioterapia">
       <article class="bloco">
         <h2 id="titulo-fisioterapia">Fisioterapia</h2>
-        <p>Atendimento de fisioterapia na Clínica TOQ, em Mogi Mirim - SP.</p>
+        <p>Atendimento de fisioterapia voltado ao cuidado do movimento e à recuperação. Fale com a clínica para saber como podemos ajudar.</p>
       </article>
 
       <article class="bloco">
-        <h2>Pilates</h2>
-        <p>Aulas de pilates em grupo na Clínica TOQ.</p>
+        <h2 id="titulo-pilates">Pilates</h2>
+        <p>Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo.</p>
       </article>
 
       <article class="bloco" data-pendencia="P9">
-        <h2>Ondas de choque</h2>
-        <p>Indicadas após avaliação profissional para:</p>
-        <ul>
+        <h2 id="titulo-ondas">Ondas de choque</h2>
+        <p>Tratamento com ondas de choque, indicado para algumas condições musculoesqueléticas.</p>
+        <ul aria-label="Indicações de ondas de choque">
           <li>fascite plantar;</li>
           <li>bursite;</li>
           <li>epicondilite;</li>
           <li>tendinopatias;</li>
           <li>algumas lesões meniscais.</li>
         </ul>
-        <!-- Texto provisório, pendente de validação jurídica (P9). CA6 -->
-        <p class="aviso" data-pendencia="P9">A indicação de ondas de choque depende de avaliação profissional prévia.</p>
+        <!-- Aviso CA28 (texto aprovado; registro formal em docs/registro-revisao-textos.md). -->
+        <p class="aviso" data-pendencia="P9">A indicação do tratamento depende de avaliação profissional.</p>
       </article>
     </section>
 
     <!-- Contato (CA7 a CA13, CA19). Mesmos valores do cabeçalho. -->
-    <section class="contato" aria-labelledby="titulo-contato">
+    <section class="contato" id="contato" aria-labelledby="titulo-contato">
       <h2 id="titulo-contato">Contato</h2>
+      <p class="apresentacao-contato">Converse com a equipe pelo telefone ou pelo WhatsApp.</p>
 
-      <dl class="dados">
-        <dt>Endereço</dt>
-        <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
+      <div class="contato-grid">
+        <div class="contato-info">
+          <dl class="dados">
+            <dt>Endereço</dt>
+            <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
 
-        <dt>Horário de funcionamento</dt>
-        <dd>07h00 às 19h00</dd>
+            <dt>Horário de funcionamento</dt>
+            <dd>07h00 às 19h00</dd>
 
-        <dt>Telefone</dt>
-        <dd><a href="tel:+5519999915588">(19) 99991-5588</a></dd>
-      </dl>
+            <dt>Telefone</dt>
+            <dd><a href="tel:+5519999915588">(19) 99991-5588</a></dd>
+          </dl>
 
-      <div class="acoes">
-        <a class="botao" href="tel:+5519999915588">Telefone</a>
-        <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <p class="instagram">
+            Instagram oficial:
+            <a href="https://www.instagram.com/clinicatoq/" target="_blank" rel="noopener noreferrer">@clinicatoq<span class="sr-only"> (abre em nova aba)</span></a>
+          </p>
+        </div>
+
+        <div class="acoes">
+          <a class="botao" href="tel:+5519999915588">Telefone</a>
+          <a class="botao" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
       </div>
-
-      <p class="instagram">
-        Instagram oficial:
-        <a href="https://www.instagram.com/clinicatoq/" target="_blank" rel="noopener noreferrer">@clinicatoq</a>
-      </p>
     </section>
 
   </main>
 
-  <!-- Aviso geral de saúde (CA12). Texto provisório, pendente de validação jurídica (P9). -->
+  <!-- Aviso geral de saúde (CA12, T7). Texto aprovado; registro formal em docs/registro-revisao-textos.md. -->
   <footer class="rodape" data-pendencia="P9">
     <p>Os serviços desta página dependem de avaliação profissional. As informações aqui apresentadas não substituem a consulta com um profissional de saúde.</p>
   </footer>
