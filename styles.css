@@ -452,3 +452,24 @@ a {
   }
 }
 
+/* ---------- Animação ao rolar (V4, aprovada, CA46) ---------- */
+/* Só com JavaScript ativo (classe .js no html). Cada bloco entra uma vez: 16 px para cima, em 400 ms. */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.js .revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Redução de movimento: o bloco aparece sem animação */
+@media (prefers-reduced-motion: reduce) {
+  .js .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
