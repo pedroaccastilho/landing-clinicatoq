@@ -606,6 +606,137 @@ a {
   }
 }
 
+/* ---------- Como falar com a clínica (TOQ-DEM-005, CA59) ---------- */
+.passos-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos-lista li {
+  counter-increment: passo;
+  padding-top: 16px;
+  border-top: 2px solid var(--cor-acento);
+  color: var(--cor-texto);
+}
+
+/* O numeral vem da contagem da lista, em acento, acima do texto */
+.passos-lista li::before {
+  content: counter(passo);
+  display: block;
+  margin-bottom: 16px;
+  color: var(--cor-acento);
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+/* ---------- Perguntas frequentes (TOQ-DEM-005, CA60): sem JavaScript ---------- */
+.faq-lista details {
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.faq-lista summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 8px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--cor-texto);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.faq-lista summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-lista summary:hover {
+  background: var(--cor-superficie);
+}
+
+.faq-lista summary:active {
+  background: var(--cor-branco-ativo);
+}
+
+.faq-lista details[open] summary {
+  background: var(--cor-superficie);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Indicador "+" (fechado) e "−" (aberto): decorativo, escondido de leitor de tela no HTML */
+.faq-indicador {
+  flex: none;
+  color: var(--cor-acento);
+  font-size: 28px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+.faq-indicador::before {
+  content: "+";
+}
+
+.faq-lista details[open] .faq-indicador::before {
+  content: "\2212";
+}
+
+.faq-resposta {
+  max-width: 560px;
+  margin: 0;
+  padding: 16px 8px 24px;
+  color: var(--cor-texto-secundario);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* ---------- Título do cartão de Contato (TOQ-DEM-005, CA58) ---------- */
+.ficha h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .faq-lista summary {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .passos-lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .passos-lista li::before {
+    font-size: 56px;
+    line-height: 56px;
+  }
+
+  /* Título à esquerda (5/12) e lista à direita (7/12) */
+  .faq {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .faq h2 {
+    margin-bottom: 0;
+  }
+}
+
 /* ---------- Animação ao rolar (V4, aprovada, CA46) ---------- */
 /* Só com JavaScript ativo (classe .js no html). Cada bloco entra uma vez: 16 px para cima, em 400 ms. */
 .js .revelar {

@@ -117,6 +117,42 @@ else
   ok "CA18: cores e fontes só no bloco :root"
 fi
 
+# TOQ-DEM-005 (CA62): termos proibidos dos textos novos, além dos do CA11
+if grep -n -i -w -E "agende|agendar|gratuita|gratuito|grátis" "$PAGINA" >/dev/null; then
+  falha "CA62: termo proibido encontrado (agende, gratuita ou grátis)"
+else
+  ok "CA62: sem agende, gratuita nem grátis"
+fi
+
+# TOQ-DEM-005 (CA59): "Como falar com a clínica" com lista numerada de exatamente três itens e sem botão
+PASSOS_LI=$(sed -n '/<ol class="passos-lista"/,/<\/ol>/p' "$PAGINA" | grep -c "<li>")
+PASSOS_BOTAO=$(sed -n '/class="passos secao/,/<\/section>/p' "$PAGINA" | grep -c -E 'class="botao|<button')
+if [ "$PASSOS_LI" -eq 3 ] && [ "$PASSOS_BOTAO" -eq 0 ]; then
+  ok "CA59: lista numerada de três passos, sem botão"
+else
+  falha "CA59: esperado 3 itens e nenhum botão em Como falar com a clínica (itens: $PASSOS_LI, botões: $PASSOS_BOTAO)"
+fi
+
+# TOQ-DEM-005 (CA60): três perguntas em details/summary, sem JavaScript (sem onclick e sem script ligado a details)
+FAQ_DETAILS=$(grep -c "<details>" "$PAGINA")
+FAQ_SUMMARY=$(grep -c "<summary>" "$PAGINA")
+if [ "$FAQ_DETAILS" -eq 3 ] && [ "$FAQ_SUMMARY" -eq 3 ] && ! grep -q -i -E "onclick|<details[^>]*open" "$PAGINA"; then
+  ok "CA60: três perguntas em details/summary, todas fechadas, sem JavaScript"
+else
+  falha "CA60: esperado 3 details e 3 summary, fechados e sem onclick (details: $FAQ_DETAILS, summary: $FAQ_SUMMARY)"
+fi
+
+# TOQ-DEM-005 (CA58 e CA61): endereço, horário, título do cartão e frase do hero aparecem uma vez cada
+N_END=$(grep -c "Rua Guararapes" "$PAGINA")
+N_HOR=$(grep -c "07h00 às 19h00" "$PAGINA")
+N_ONDE=$(grep -c "<h3>Onde estamos</h3>" "$PAGINA")
+N_FRASE=$(grep -c "Cuidado com o movimento, perto de você, em Mogi Mirim\." "$PAGINA")
+if [ "$N_END" -eq 1 ] && [ "$N_HOR" -eq 1 ] && [ "$N_ONDE" -eq 1 ] && [ "$N_FRASE" -eq 1 ]; then
+  ok "CA58/CA61: endereço, horário, Onde estamos e frase do hero uma vez cada"
+else
+  falha "CA58/CA61: contagens fora do previsto (endereço: $N_END, horário: $N_HOR, Onde estamos: $N_ONDE, frase: $N_FRASE)"
+fi
+
 # CA23: registro de revisão de textos existe no repositório
 if [ -f "docs/registro-revisao-textos.md" ]; then
   ok "CA23: registro de revisão de textos presente"
