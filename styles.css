@@ -630,8 +630,8 @@ a {
   display: block;
   margin-bottom: 16px;
   color: var(--cor-acento);
-  font-size: 40px;
-  line-height: 40px;
+  font-size: 28px;
+  line-height: 36px;
   font-weight: 700;
 }
 
@@ -711,6 +711,11 @@ a {
     font-size: 20px;
     line-height: 28px;
   }
+
+  .passos-lista li::before {
+    font-size: 32px;
+    line-height: 40px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -720,8 +725,8 @@ a {
   }
 
   .passos-lista li::before {
-    font-size: 56px;
-    line-height: 56px;
+    font-size: 40px;
+    line-height: 48px;
   }
 
   /* Título à esquerda (5/12) e lista à direita (7/12) */
