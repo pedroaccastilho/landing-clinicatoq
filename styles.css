@@ -112,8 +112,8 @@ h2 {
 }
 
 h1 {
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 28px;
+  line-height: 36px;
 }
 
 h2 {
@@ -475,8 +475,8 @@ a {
   }
 
   h1 {
-    font-size: 40px;
-    line-height: 48px;
+    font-size: 32px;
+    line-height: 40px;
   }
 
   h2 {
@@ -526,6 +526,11 @@ a {
 
   .logo img {
     width: 147px;
+  }
+
+  h1 {
+    font-size: 40px;
+    line-height: 48px;
   }
 
   h2 {
