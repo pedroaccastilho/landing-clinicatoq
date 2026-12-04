@@ -40,8 +40,12 @@
 
   /* Rótulo visível dos botões de contato (hero, faixa e Contato): um único ponto de troca.
      "Entrar em contato" é texto novo, pendente de validação jurídica; até lá, "WhatsApp"
-     (palavra já usada nos textos aprovados). Para trocar, altere só esta linha. */
+     (palavra já usada nos textos aprovados). Para trocar, altere SÓ estas duas linhas, juntas
+     (o nome acessível começa pelo rótulo visível, CA53):
+       rótulo "Entrar em contato" -> --complemento-nome: ", WhatsApp, abre em nova aba";
+       rótulo "WhatsApp"          -> --complemento-nome: ", abre em nova aba"; */
   --rotulo-botao: "WhatsApp";
+  --complemento-nome: ", abre em nova aba";
 
   /* Tipografia */
   --fonte-texto: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
@@ -190,6 +194,11 @@ h3 {
 /* Rótulo visível, vindo do token --rotulo-botao */
 .rotulo::before {
   content: var(--rotulo-botao);
+}
+
+/* Complemento do nome acessível (texto só para leitor de tela), vindo do token --complemento-nome */
+.complemento-nome::before {
+  content: var(--complemento-nome);
 }
 
 /* Botão só com ícone (cabeçalho): círculo de 48 px */
