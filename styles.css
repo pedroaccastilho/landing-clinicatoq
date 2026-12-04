@@ -1,5 +1,5 @@
-/* Clínica TOQ: folha de estilo única, estrutura da v4 (TOQ-DEM-004) (CA17).
-   Sem fontes externas, sem JavaScript, sem animação (V3 e V4 ainda não aprovados).
+/* Clínica TOQ: folha de estilo única, layout v8 "terrosa editorial" (TOQ-DEM-004) (CA17).
+   Sem fontes externas. JavaScript só para a animação ao rolar (V4, CA46).
 
    ==========================================================================
    TOKENS (CA18, CA41)
@@ -26,7 +26,6 @@
   --cor-acento: #672c1b;
   --cor-texto-secundario: #595959;
   --cor-superficie: #f2f2f2;
-  --cor-borda-aviso: #595959;
   --cor-foco: #000000;
 
   /* Estados derivados */
@@ -34,13 +33,25 @@
   --cor-acento-ativo: #3f1710;
   --cor-branco-hover: #f2f2f2;
   --cor-branco-ativo: #e6e6e6;
+  --cor-linha: #e6e6e6;
+
+  /* Sombra da foto do hero (v8) */
+  --sombra-foto: 0 24px 48px rgba(0, 0, 0, 0.12);
+
+  /* Rótulo visível dos botões de contato (hero, faixa e Contato): um único ponto de troca.
+     "Entrar em contato" é texto novo, pendente de validação jurídica; até lá, "WhatsApp"
+     (palavra já usada nos textos aprovados). Para trocar, altere só esta linha. */
+  --rotulo-botao: "WhatsApp";
 
   /* Tipografia */
   --fonte-texto: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
   --fonte-titulo: var(--fonte-texto);
 
-  /* Altura do cabeçalho fixo: 96 px no celular, 72 px a partir de 720 px */
-  --altura-cabecalho: 96px;
+  /* Medidas que mudam com a largura da tela (360, 720 e 1024 px ou mais) */
+  --altura-cabecalho: 64px;
+  --margem: 24px;
+  --espaco-secao: 48px;
+  --largura-conteudo: 1200px;
 }
 
 *,
@@ -57,9 +68,9 @@ body {
   margin: 0;
   padding-top: var(--altura-cabecalho);
   font-family: var(--fonte-texto);
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 26px;
   color: var(--cor-texto);
   background: var(--cor-fundo);
   /* Evita rolagem horizontal por palavras longas */
@@ -71,7 +82,50 @@ section[id] {
   scroll-margin-top: var(--altura-cabecalho);
 }
 
-/* ---------- Cabeçalho fixo (CA19, CA20, CA24, CA25) ---------- */
+/* Margem lateral do conteúdo: 24, 40 ou 64 px, com largura máxima de 1200 px, centralizado */
+.secao,
+.hero,
+.rodape {
+  padding-inline: max(var(--margem), calc((100% - var(--largura-conteudo)) / 2));
+}
+
+.secao {
+  padding-block: 0 var(--espaco-secao);
+}
+
+/* ---------- Títulos ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-texto);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+h3 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+/* ---------- Cabeçalho fixo (CA24, CA50) ---------- */
 .cabecalho {
   position: fixed;
   top: 0;
@@ -80,16 +134,16 @@ section[id] {
   z-index: 10;
   height: var(--altura-cabecalho);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   background: var(--cor-fundo);
-  border-bottom: 1px solid var(--cor-borda-aviso);
-  padding: 0 16px;
+  border-bottom: 1px solid var(--cor-superficie);
+  padding: 0 max(var(--margem), calc((100% - var(--largura-conteudo)) / 2));
 }
 
 .logo {
   display: flex;
   align-items: center;
-  height: 44px;
 }
 
 .logo img {
@@ -98,31 +152,24 @@ section[id] {
   height: auto;
 }
 
-.acoes-topo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 52px;
-  padding: 2px 0;
-}
-
-/* Botões de contato: fundo de acento (CR, opção b: mantidos) */
+/* ---------- Botões do WhatsApp (CR opção b: fundo de acento) ---------- */
 .botao {
-  display: flex;
-  flex: 1 1 0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 8px 12px;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px 0 20px;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--cor-acento);
   color: var(--cor-fundo);
   text-decoration: none;
   font-family: var(--fonte-titulo);
+  font-size: 16px;
   font-weight: 600;
+  line-height: 20px;
   text-align: center;
-  line-height: 1.3;
 }
 
 .botao:hover {
@@ -133,12 +180,74 @@ section[id] {
   background: var(--cor-acento-ativo);
 }
 
-/* ---------- Hero (CA43): fachada em quase tela cheia ---------- */
+.botao img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+/* Rótulo visível, vindo do token --rotulo-botao */
+.rotulo::before {
+  content: var(--rotulo-botao);
+}
+
+/* Botão só com ícone (cabeçalho): círculo de 48 px */
+.botao-icone {
+  width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0;
+  gap: 0;
+}
+
+/* Botão branco da faixa de destaque */
+.botao-faixa {
+  background: var(--cor-fundo);
+  color: var(--cor-acento);
+}
+
+.botao-faixa:hover {
+  background: var(--cor-branco-hover);
+}
+
+.botao-faixa:active {
+  background: var(--cor-branco-ativo);
+}
+
+/* Em 360 px os botões com rótulo ocupam a largura total */
+.botao-rotulo {
+  width: 100%;
+}
+
+/* ---------- Hero (CA43, CA51) ---------- */
 .hero {
-  position: relative;
-  height: 70vh;
-  min-height: 360px;
+  padding-block: 32px 48px;
+}
+
+.hero-conteudo {
+  margin-bottom: 32px;
+}
+
+/* Título do hero (V5): oculto até a validação jurídica; estilo já pronto */
+.hero-titulo {
+  margin: 0 0 24px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cor-texto);
+}
+
+/* Moldura quadrada (1:1): nunca mais alta que larga, para não mostrar "NOSSA CLÍNICA."
+   A imagem preenche a moldura, alinhada à base (recorte por CSS; o arquivo não é editado). */
+.hero-moldura {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
   overflow: hidden;
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-foto);
 }
 
 .hero-foto {
@@ -146,85 +255,62 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 100%;
 }
 
-/* Botão do hero no rodapé da foto, centralizado */
-.hero-conteudo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 24px;
-  display: flex;
-  justify-content: center;
-  padding: 0 16px;
-}
-
-.hero-botao {
-  flex: none;
-  min-width: 200px;
-}
-
-/* ---------- Conteúdo ---------- */
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 16px 16px 32px;
-}
-
+/* ---------- Abertura (CA1) ---------- */
 .abertura {
-  text-align: center;
-  padding: 32px 0 16px;
-}
-
-h1,
-h2 {
-  font-family: var(--fonte-titulo);
-  line-height: 1.2;
-}
-
-.abertura h1 {
-  margin: 0;
-  color: var(--cor-acento);
-  font-size: 32px;
-  font-weight: 700;
-}
-
-h2 {
-  margin: 0 0 8px;
-  color: var(--cor-texto);
-  font-size: 24px;
-  font-weight: 600;
+  padding-top: var(--espaco-secao);
 }
 
 .subtitulo {
   margin: 8px 0 0;
   color: var(--cor-texto-secundario);
-  font-size: 1.05rem;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
 }
 
 .apresentacao {
-  max-width: 36rem;
-  margin: 16px auto 0;
+  margin: 24px 0 0;
+  color: var(--cor-texto-secundario);
 }
 
-/* Serviços: uma coluna no celular; cartões de altura uniforme (CA44) */
-.servicos {
+/* ---------- Serviços (CA2, CA44) ---------- */
+.servicos-grade {
   display: grid;
-  gap: 16px;
+  gap: 24px;
   grid-template-columns: 1fr;
 }
 
 .bloco {
+  position: relative;
   background: var(--cor-superficie);
-  border-left: 4px solid var(--cor-acento);
-  padding: 16px;
+  border-radius: 24px;
+  padding: 32px;
 }
 
-/* Espaço fixo de 48 px para o ícone de linha (V3). Sem arte, fica vazio. */
+/* Espaço fixo de 48 px para o ícone de linha (V3) */
 .bloco-icone {
   height: 48px;
-  margin-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.bloco-icone img {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+/* Numeração decorativa, no canto superior direito */
+.bloco-numero {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
 }
 
 .bloco p {
@@ -236,68 +322,71 @@ h2 {
   padding-left: 20px;
 }
 
-.aviso {
-  margin: 12px 0 0 !important;
-  padding: 12px;
-  background: var(--cor-fundo);
-  border-left: 4px solid var(--cor-borda-aviso);
-  font-weight: 600;
-}
-
-/* ---------- Faixa de destaque (CA45): fundo de acento, botão branco ---------- */
-.faixa {
-  margin-top: 32px;
-  padding: 32px 16px;
-  background: var(--cor-acento);
-  display: flex;
-  justify-content: center;
-}
-
-.botao-faixa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  min-width: 200px;
-  padding: 8px 16px;
-  background: var(--cor-fundo);
-  color: var(--cor-acento);
-  text-decoration: none;
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.3;
-}
-
-.botao-faixa:hover {
-  background: var(--cor-branco-hover);
-}
-
-.botao-faixa:active {
-  background: var(--cor-branco-ativo);
-}
-
-/* ---------- Contato ---------- */
-.contato {
-  margin-top: 32px;
+/* Aviso CA28: barra à esquerda de 3 px de acento, fundo branco */
+.bloco .aviso {
+  margin: 16px 0 0;
   padding: 16px;
-  background: var(--cor-superficie);
+  background: var(--cor-fundo);
+  border-left: 3px solid var(--cor-acento);
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* ---------- Faixa de destaque (CA45, CA51): alinhada à largura do conteúdo ---------- */
+.faixa {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--cor-acento);
+}
+
+.faixa-chamada {
+  margin: 0;
+  color: var(--cor-fundo);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+/* ---------- Contato (CA13, CA48) ---------- */
+.contato-texto .botao {
+  margin-top: 24px;
 }
 
 .apresentacao-contato {
-  margin: 0 0 8px;
+  margin: 0;
+}
+
+.ficha {
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--cor-superficie);
 }
 
 .dados {
-  margin: 8px 0 0;
+  margin: 0;
 }
 
 .dados dt {
-  font-weight: 700;
-  margin-top: 12px;
+  margin-top: 16px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.dados dt:first-child {
+  margin-top: 0;
 }
 
 .dados dd {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 .instagram {
@@ -306,18 +395,6 @@ h2 {
 
 a {
   color: var(--cor-texto);
-}
-
-.acoes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.acoes .botao {
-  flex: none;
-  width: 100%;
 }
 
 .sr-only {
@@ -332,20 +409,18 @@ a {
   border: 0;
 }
 
-/* ---------- Rodapé ---------- */
+/* ---------- Rodapé (CA12) ---------- */
 .rodape {
   background: var(--cor-superficie);
-  border-top: 1px solid var(--cor-borda-aviso);
+  border-top: 1px solid var(--cor-linha);
   color: var(--cor-texto-secundario);
-  padding: 16px;
-  font-size: 0.9rem;
+  padding-block: 32px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .rodape p {
   margin: 0;
-  max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* ---------- Foco visível, 3 px preto (CA49) ---------- */
@@ -354,101 +429,155 @@ a {
   outline-offset: 2px;
 }
 
+/* Botão branco sobre a faixa de acento: anel branco de 3 px mais anel preto de 2 px (contraste de 3:1 ou mais) */
+.botao-faixa:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cor-fundo);
+}
+
 /* ---------- 720 px ---------- */
 @media (min-width: 720px) {
   :root {
     --altura-cabecalho: 72px;
+    --margem: 40px;
+    --espaco-secao: 64px;
   }
 
-  .cabecalho {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
+  body {
+    font-size: 18px;
+    line-height: 30px;
   }
 
-  .logo {
-    height: auto;
-  }
-
-  .acoes-topo {
-    height: auto;
-    padding: 0;
-  }
-
-  .botao {
-    flex: none;
-    min-width: 128px;
-  }
-
-  .hero {
-    height: 80vh;
-  }
-
-  .abertura h1 {
-    font-size: 36px;
+  h1 {
+    font-size: 40px;
+    line-height: 48px;
   }
 
   h2 {
-    font-size: 28px;
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 40px;
   }
 
-  main {
-    padding: 24px;
-  }
-
-  .servicos {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .contato {
-    padding: 24px;
-  }
-
-  .acoes {
-    flex-direction: row;
-  }
-
-  .acoes .botao {
+  .botao-rotulo {
     width: auto;
+  }
+
+  .hero-titulo {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .hero-moldura {
+    max-width: 640px;
+  }
+
+  .servicos-grade {
+    max-width: 640px;
+  }
+
+  .faixa {
+    align-items: flex-start;
+    padding: 64px;
+  }
+
+  .faixa-chamada {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .ficha {
+    margin-top: 48px;
   }
 }
 
-/* ---------- 1024 px (inclui 1366 px): hero em altura da tela, três cartões lado a lado ---------- */
+/* ---------- 1024 px (inclui 1366 px): duas colunas e três cartões lado a lado ---------- */
 @media (min-width: 1024px) {
+  :root {
+    --margem: 64px;
+    --espaco-secao: 96px;
+  }
+
   .logo img {
     width: 147px;
   }
 
-  .hero {
-    height: calc(100vh - var(--altura-cabecalho));
-  }
-
-  .abertura h1 {
+  h2 {
     font-size: 40px;
+    line-height: 48px;
   }
 
-  .servicos {
+  /* Hero em duas colunas iguais; altura = tela menos o cabeçalho */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    min-height: calc(100vh - var(--altura-cabecalho));
+    padding-block: 32px;
+  }
+
+  .hero-conteudo {
+    margin-bottom: 0;
+  }
+
+  .hero-titulo {
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  /* Moldura 1:1; se a tela for baixa, fica mais larga que alta, nunca o contrário */
+  .hero-moldura {
+    max-width: none;
+    border-radius: 32px;
+    max-height: calc(100vh - var(--altura-cabecalho) - 64px);
+  }
+
+  .abertura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    padding-top: var(--espaco-secao);
+  }
+
+  .apresentacao {
+    margin-top: 0;
+  }
+
+  .servicos-grade {
     max-width: none;
     grid-template-columns: repeat(3, 1fr);
     align-items: stretch;
   }
 
-  .contato-grid {
+  .faixa {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .faixa-chamada {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  /* O botão fica à direita, com ou sem a chamada */
+  .faixa .botao {
+    margin-left: auto;
+  }
+
+  .contato {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
     align-items: start;
   }
 
-  .acoes {
-    flex-direction: column;
+  .ficha {
     margin-top: 0;
-  }
-
-  .acoes .botao {
-    width: 240px;
   }
 }
 
@@ -472,11 +601,4 @@ a {
     transform: none;
     transition: none;
   }
-}
-
-/* Ícone de linha de cada cartão (V3): 48 × 48 px, sem alterar o espaço reservado */
-.bloco-icone img {
-  display: block;
-  width: 48px;
-  height: 48px;
 }

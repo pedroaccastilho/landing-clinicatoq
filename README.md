@@ -16,7 +16,7 @@ Os únicos links externos são de saída (WhatsApp e Instagram), abertos em nova
 ## Rebranding (TOQ-DEM-002)
 
 - **Cores e fontes provisórias (CA18, pendência R1):** os valores do bloco `:root` de `styles.css` são neutros e não são a identidade da marca. Trocar somente nesse bloco, pelos valores do documento de identidade aprovado (com data). O script falha se aparecer cor ou fonte literal fora do `:root`.
-- **Cabeçalho fixo:** barra compacta com o nome e as ações Telefone e WhatsApp, só CSS (CA20).
+- **Cabeçalho fixo:** logo à esquerda e botão só com o ícone do WhatsApp à direita (v8).
 - **Nome em texto, sem logo (CA22).** Não adicionar arquivo de logo.
 - **Branch e publicação:** a versão do rebranding fica em branch de teste ou revisão. A origem do GitHub Pages não muda até a validação jurídica (CA23) e a decisão D3. Não publicar antes disso.
 
@@ -32,15 +32,16 @@ Para conferir o layout, use as ferramentas de desenvolvedor do navegador nas lar
 - **CA23 (bloqueante para publicação):** todo texto novo ou reescrito deve constar em `docs/registro-revisao-textos.md` com "validado pelo jurídico interno", data e responsável.
 - **R1 (CA18):** cores e fontes definitivas aguardam o documento de identidade aprovado. Até lá, os valores do `:root` são provisórios.
 - **D2:** fonte da marca. Se for hospedada no repositório, verificar a licença antes. Não carregar de serviço externo sem aprovação.
-- **noindex (decisão 9 / D3):** o `index.html` contém `<meta name="robots" content="noindex">` para o ambiente de teste. Remover essa linha somente após a validação do P9 e a aprovação do humano responsável.
+- **noindex:** removido em 2026-12-04 por aprovação escrita do humano (registro em `aprovacoes.md`).
 - **Hospedagem e domínio (D1, D2):** decisões do humano responsável. Este repositório não define fornecedor nem domínio.
 
 ## Verificações (para o QA)
 
 - Buscar no texto final por `cura`, `curar`, `garantido`, `garante` e `garantia` (CA11). Não deve haver ocorrências.
-- Confirmar ausência de `<form>`, campos de entrada e `<img>` (CA14, CA15).
+- Confirmar ausência de `<form>` e campos de entrada (CA14) e que as únicas imagens são as previstas na v8 (CA15): rode `bash scripts/checar-pagina.sh`.
+- **Rótulo dos botões:** hoje "WhatsApp"; para "Entrar em contato" (após validação jurídica), troque só `--rotulo-botao` no `:root` de `styles.css`.
 - Confirmar que não há recurso de terceiros carregado (fontes, CSS ou scripts externos).
-- Testar os links `tel:`, WhatsApp e Instagram em celular real (CA9, CA10, CA13).
+- Testar os botões do WhatsApp e o link do Instagram em celular real (CA13, CA48). O número de telefone saiu da página (CA9 revogado).
 
 ## Dados de contato
 

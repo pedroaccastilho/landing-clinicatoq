@@ -44,10 +44,12 @@ TAGS_IMG=$(grep -o -i -E "<img[^>]*>|<picture|<svg" "$PAGINA" | wc -l | tr -d ' 
 LOGO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt="Logo da Clínica TOQ"' "$PAGINA")
 FACHADA_OK=$(grep -c -E '<img src="assets/fachada-toq-hd\.jpg" alt="Fachada da Clínica TOQ"' "$PAGINA")
 ICONES_OK=$(grep -c -E '<img src="assets/icone-(fisioterapia|pilates|ondas-choque).svg" alt="" width="48" height="48" aria-hidden="true">' "$PAGINA")
-if [ "$TAGS_IMG" -eq 5 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ] && [ "$ICONES_OK" -eq 3 ]; then
-  ok "CA15/CA25/CA26/CA34/V3: logo, fachada HD e três ícones de linha 48 px"
+# v8: ícone do WhatsApp em quatro botões (cabeçalho, hero, Contato em branco; faixa na versão de acento)
+ZAP_OK=$(grep -c -E '<img src="assets/icone-whatsapp(-acento)?\.svg" alt="" width="28" height="28" aria-hidden="true">' "$PAGINA")
+if [ "$TAGS_IMG" -eq 9 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ] && [ "$ICONES_OK" -eq 3 ] && [ "$ZAP_OK" -eq 4 ]; then
+  ok "CA15/CA25/CA26/CA34/V3/v8: logo, fachada HD, três ícones de serviço e quatro ícones do WhatsApp"
 else
-  falha "CA15/CA25/CA26/CA34/V3: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK, ícones: $ICONES_OK)"
+  falha "CA15/CA25/CA26/CA34/V3/v8: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK, serviços: $ICONES_OK, WhatsApp: $ZAP_OK)"
 fi
 
 # Decisão 2: nenhum recurso externo carregado pelo navegador
@@ -86,14 +88,20 @@ else
   falha "esperado ao menos 3 marcações P9, encontrado $P9_COUNT"
 fi
 
-# CA19: ações "Telefone" e "WhatsApp" aparecem ao menos duas vezes (cabeçalho e contato)
-TEL_ACOES=$(grep -o ">Telefone</a>" "$PAGINA" | wc -l | tr -d ' ')
-# WhatsApp pode trazer texto oculto para leitor de tela (span sr-only) antes do </a>
-WA_ACOES=$(grep -o -E ">WhatsApp(<span class=\"sr-only\">[^<]*</span>)?</a>" "$PAGINA" | wc -l | tr -d ' ')
-if [ "$TEL_ACOES" -ge 2 ] && [ "$WA_ACOES" -ge 2 ]; then
-  ok "CA19: ações Telefone ($TEL_ACOES) e WhatsApp ($WA_ACOES)"
+# v8 (CA19, CA48): contato só pelo WhatsApp. Quatro botões que abrem a conversa em nova aba
+# (cabeçalho, hero, faixa e Contato). O CA9 foi revogado: nenhum link tel: e nenhum número escrito.
+WA_BOTOES=$(grep -c -E 'class="botao[^"]*" href="https://wa\.me/[0-9]+" target="_blank" rel="noopener' "$PAGINA")
+if [ "$WA_BOTOES" -eq 4 ]; then
+  ok "CA19/CA48: quatro botões do WhatsApp em nova aba"
 else
-  falha "CA19: esperado ao menos 2 ações Telefone e 2 WhatsApp, encontrado $TEL_ACOES e $WA_ACOES"
+  falha "CA19/CA48: esperado 4 botões do WhatsApp com target=_blank e rel=noopener, encontrado $WA_BOTOES"
+fi
+
+# O número aparece só dentro do link wa.me (href); fora dele, nem tel: nem número escrito
+if sed -e 's#https://wa\.me/[0-9]*##g' "$PAGINA" | grep -n -i -E 'tel:|\(19\)|99991-?5588' >/dev/null; then
+  falha "CA9 revogado: link tel: ou número de telefone escrito na página"
+else
+  ok "CA9 revogado: sem link tel: e sem número de telefone escrito"
 fi
 
 # CA18: cores e fontes só no bloco :root de styles.css (troca em um único ponto)
