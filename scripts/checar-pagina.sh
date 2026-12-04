@@ -37,11 +37,17 @@ else
   ok "CA14: sem formulário nem campo de entrada"
 fi
 
-# CA15: nenhuma tag de imagem
-if grep -n -i -E "<img|<picture|<svg" "$PAGINA" >/dev/null; then
-  falha "CA15: tag de imagem encontrada"
+# CA15, CA25 e CA26: as únicas imagens permitidas são o logo oficial no cabeçalho,
+# a fachada (com alt próprio) e o selo decorativo com o mesmo logo (alt vazio).
+# Qualquer outra tag de imagem, picture ou svg inline falha.
+TAGS_IMG=$(grep -o -i -E "<img[^>]*>|<picture|<svg" "$PAGINA" | wc -l | tr -d ' ')
+LOGO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt="Logo da Clínica TOQ"' "$PAGINA")
+FACHADA_OK=$(grep -c -E '<img src="assets/fachada-toq\.png" alt="Fachada da Clínica TOQ"' "$PAGINA")
+SELO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt=""' "$PAGINA")
+if [ "$TAGS_IMG" -eq 3 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ] && [ "$SELO_OK" -eq 1 ]; then
+  ok "CA15/CA25/CA26: só logo, fachada e selo oficiais"
 else
-  ok "CA15: sem imagens"
+  falha "CA15/CA25/CA26: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK, selo: $SELO_OK)"
 fi
 
 # Decisão 2: nenhum recurso externo carregado pelo navegador
@@ -82,7 +88,8 @@ fi
 
 # CA19: ações "Telefone" e "WhatsApp" aparecem ao menos duas vezes (cabeçalho e contato)
 TEL_ACOES=$(grep -o ">Telefone</a>" "$PAGINA" | wc -l | tr -d ' ')
-WA_ACOES=$(grep -o ">WhatsApp</a>" "$PAGINA" | wc -l | tr -d ' ')
+# WhatsApp pode trazer texto oculto para leitor de tela (span sr-only) antes do </a>
+WA_ACOES=$(grep -o -E ">WhatsApp(<span class=\"sr-only\">[^<]*</span>)?</a>" "$PAGINA" | wc -l | tr -d ' ')
 if [ "$TEL_ACOES" -ge 2 ] && [ "$WA_ACOES" -ge 2 ]; then
   ok "CA19: ações Telefone ($TEL_ACOES) e WhatsApp ($WA_ACOES)"
 else

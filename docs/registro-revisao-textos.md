@@ -1,40 +1,29 @@
 # Registro de revisão de textos
 
-Registro exigido pelo CA23 (TOQ-DEM-002). Lista cada texto novo ou reescrito da página e cada aviso marcado com P9.
-Nenhum texto pode ir para publicação sem a marcação **"validado pelo jurídico interno"**, com data e responsável.
+Registro exigido pelo CA23 e CA29 (TOQ-DEM-002). Lista cada texto da página, na versão do desenho v5 (2026-12-04 09:22).
 
-- **Origem:** desenho técnico TOQ-DEM-002, 2026-12-03 16:51.
-- **Responsável pela validação:** não informado (decisão D4 do humano responsável).
-- **Data da validação:** não informada.
-- **Regra de CA21:** nenhum texto pode conter "cura", "curar", "garantido", "garante" ou "garantia" referidos a resultado de tratamento.
+- **Aprovação dos textos:** informada pelo Orquestrador de agentes em 2026-12-04 ("textos listados pelo Analista de negócios aprovados pelo jurídico"). A PR, o nome do responsável jurídico e a data da validação formal: **não informado**. Registro formal do CMO: handoff `aprovacao-humano` de 2026-12-04 09:25.
+- **Regra de CA21:** nenhum texto contém "cura", "curar", "garantido", "garante" ou "garantia" referidos a resultado.
 
-## Textos novos ou reescritos
+| ID | Local | Texto (exato, conforme CA27) | Status |
+|---|---|---|---|
+| T1 | Abertura | Fisioterapia, pilates e tratamento com ondas de choque em Mogi Mirim. Um espaço para cuidar do seu movimento, com atenção a cada pessoa. | aprovado pelo jurídico; registrado no handoff aprovacao-humano de 2026-12-04 09:25 |
+| T2 | Fisioterapia | Atendimento de fisioterapia voltado ao cuidado do movimento e à recuperação. Fale com a clínica para saber como podemos ajudar. | idem |
+| T3 | Pilates | Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo. | idem |
+| T4 | Ondas de choque | Tratamento com ondas de choque, indicado para algumas condições musculoesqueléticas. Lista: fascite plantar; bursite; epicondilite; tendinopatias; algumas lesões meniscais. | idem. "algumas condições musculoesqueléticas" foi apontado como ponto de validação jurídica no desenho v5 (item 2 das suposições) |
+| CA28 | Ondas de choque (aviso) | A indicação do tratamento depende de avaliação profissional. | idem |
+| T6 | Contato | Converse com a equipe pelo telefone ou pelo WhatsApp. | idem |
+| T7 | Rodapé (CA12) | Os serviços desta página dependem de avaliação profissional. As informações aqui apresentadas não substituem a consulta com um profissional de saúde. | idem |
 
-| ID | Local na página | Texto | Situação | Status jurídico | Data do registro | Responsável |
-|---|---|---|---|---|---|---|
-| R-01 | Abertura | Fisioterapia, pilates e ondas de choque em Mogi Mirim - SP. | Novo | pendente de validação jurídica | 2026-12-03 | não informado (D4) |
-| R-02 | Cabeçalho e seção de contato | Telefone; WhatsApp (rótulos fixos de CA19) | Novo | pendente de validação jurídica | 2026-12-03 | não informado (D4) |
-| R-03 | Serviço Fisioterapia | Atendimento de fisioterapia na Clínica TOQ, em Mogi Mirim - SP. | Reescrito | pendente de validação jurídica | 2026-12-03 | não informado (D4) |
-| R-04 | Serviço Pilates | Aulas de pilates em grupo na Clínica TOQ. | Reescrito | pendente de validação jurídica | 2026-12-03 | não informado (D4) |
+## Textos sem alteração de conteúdo
 
-## Textos mantidos com aviso provisório (P9)
-
-| ID | Local na página | Texto | Situação | Status jurídico | Data do registro | Responsável |
-|---|---|---|---|---|---|---|
-| R-05 | Serviço Ondas de choque (CA6) | A indicação de ondas de choque depende de avaliação profissional prévia. | Mantido, provisório | pendente de validação jurídica (P9) | 2026-12-03 | não informado (D4) |
-| R-06 | Rodapé (CA12) | Os serviços desta página dependem de avaliação profissional. As informações aqui apresentadas não substituem a consulta com um profissional de saúde. | Mantido, provisório | pendente de validação jurídica (P9) | 2026-12-03 | não informado (D4) |
-
-## Textos mantidos sem alteração
-
-Não entram na validação de CA23 por não terem sido criados nem reescritos nesta versão. Continuam a ser conferidos pelo CA5 e pelos critérios CA7 a CA16.
-
-- Títulos dos serviços: "Fisioterapia", "Pilates", "Ondas de choque" (R4 da especificação).
-- Indicações de ondas de choque: fascite plantar; bursite; epicondilite; tendinopatias; algumas lesões meniscais (CA5). Texto de introdução "Indicadas após avaliação profissional para:".
-- Dados de contato: endereço, horário e telefone (CA7 a CA10). Título "Contato" e rótulo "Instagram oficial:".
-- Nome "Clínica TOQ" e subtítulo "A Clínica do Movimento" (R2).
+- Títulos: "Clínica TOQ" e subtítulo "A Clínica do Movimento" (CA1); "Fisioterapia", "Pilates", "Ondas de choque", "Contato".
+- Endereço "Rua Guararapes, nº 161, Mogi Mirim - SP" e horário "07h00 às 19h00" (CA7, CA8).
+- Rótulos "Telefone" e "WhatsApp" (CA19); "Instagram oficial: @clinicatoq" (CA13).
 
 ## Histórico
 
 | Data | Alteração | Responsável |
 |---|---|---|
-| 2026-12-03 | Criação do registro com os textos da branch de rebranding | Dev front-end |
+| 2026-12-03 | Registro inicial com os textos do rebranding | Dev front-end |
+| 2026-12-04 | Textos substituídos pelos T1 a T7 do desenho v5 | Dev front-end |
