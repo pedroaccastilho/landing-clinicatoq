@@ -39,7 +39,7 @@ Para conferir o layout, use as ferramentas de desenvolvedor do navegador nas lar
 
 - Buscar no texto final por `cura`, `curar`, `garantido`, `garante` e `garantia` (CA11). Não deve haver ocorrências.
 - Confirmar ausência de `<form>` e campos de entrada (CA14) e que as únicas imagens são as previstas na v8 (CA15): rode `bash scripts/checar-pagina.sh`.
-- **Rótulo dos botões:** hoje "WhatsApp"; para "Entrar em contato" (após validação jurídica), troque só `--rotulo-botao` e `--complemento-nome` (juntos) no `:root` de `styles.css`; as instruções estão no comentário do token.
+- **Rótulo dos botões:** hoje "Entrar em contato" (texto novo, aguarda validação jurídica antes da publicação); para voltar a "WhatsApp", troque só `--rotulo-botao` e `--complemento-nome` (juntos) no `:root` de `styles.css`; as instruções estão no comentário do token.
 - Confirmar que não há recurso de terceiros carregado (fontes, CSS ou scripts externos).
 - Testar os botões do WhatsApp e o link do Instagram em celular real (CA13, CA48). O número de telefone saiu da página (CA9 revogado).
 

@@ -39,13 +39,13 @@
   --sombra-foto: 0 24px 48px rgba(0, 0, 0, 0.12);
 
   /* Rótulo visível dos botões de contato (hero, faixa e Contato): um único ponto de troca.
-     "Entrar em contato" é texto novo, pendente de validação jurídica; até lá, "WhatsApp"
-     (palavra já usada nos textos aprovados). Para trocar, altere SÓ estas duas linhas, juntas
+     Escolhido pelo humano (V16); o texto ainda aguarda validação jurídica antes da publicação (CA47).
+     Alternativa sem texto novo: "WhatsApp". Para trocar, altere SÓ estas duas linhas, juntas
      (o nome acessível começa pelo rótulo visível, CA53):
        rótulo "Entrar em contato" -> --complemento-nome: ", WhatsApp, abre em nova aba";
        rótulo "WhatsApp"          -> --complemento-nome: ", abre em nova aba"; */
-  --rotulo-botao: "WhatsApp";
-  --complemento-nome: ", abre em nova aba";
+  --rotulo-botao: "Entrar em contato";
+  --complemento-nome: ", WhatsApp, abre em nova aba";
 
   /* Tipografia */
   --fonte-texto: "Montserrat", system-ui, "Segoe UI", Arial, sans-serif;
@@ -148,6 +148,7 @@ h3 {
 .logo {
   display: flex;
   align-items: center;
+  min-height: 48px; /* alvo de toque de 48 px */
 }
 
 .logo img {
@@ -196,9 +197,13 @@ h3 {
   content: var(--rotulo-botao);
 }
 
-/* Complemento do nome acessível (texto só para leitor de tela), vindo do token --complemento-nome */
-.complemento-nome::before {
+/* Complemento do nome acessível (texto só para leitor de tela), vindo do token --complemento-nome.
+   Fica no mesmo elemento do rótulo, para o nome sair sem espaço antes da vírgula. */
+.rotulo::after {
   content: var(--complemento-nome);
+  /* Texto de tamanho zero: some da tela, mas continua no nome acessível, sem espaço extra */
+  font-size: 0;
+  line-height: 0;
 }
 
 /* Botão só com ícone (cabeçalho): círculo de 48 px */
@@ -399,7 +404,18 @@ h3 {
 }
 
 .instagram {
-  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin: 8px 0 0;
+}
+
+/* Alvo de toque de 48 px no link do Instagram */
+.instagram a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
 
 a {
