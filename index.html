@@ -27,11 +27,10 @@
 
   <!-- Hero (CA43, CA51): duas colunas no desktop; texto primeiro, foto depois no celular.
        A foto é recortada por CSS para esconder "NOSSA CLÍNICA."; o arquivo não é editado.
-       Título do hero (V5): pendente de validação jurídica. Não publicar texto até o jurídico validar. -->
+       Título do hero (V5, ideia 3 da TOQ-DEM-005): escolhido pelo humano; texto novo, pendente de validação jurídica (CA65). Não mergear antes da validação. -->
   <section class="hero" aria-label="Apresentação da clínica">
     <div class="hero-conteudo">
-      <!-- [título do hero, pendente de validação jurídica] -->
-      <p class="hero-titulo" hidden></p>
+      <p class="hero-titulo">Cuidado com o movimento, perto de você, em Mogi Mirim.</p>
       <!-- Botão do hero abre a conversa no WhatsApp, sem formulário (CA48). O rótulo visível vem do CSS (--rotulo-botao): um único ponto de troca. -->
       <a class="botao botao-rotulo" href="https://wa.me/5519999915588" target="_blank" rel="noopener noreferrer">
         <img src="assets/icone-whatsapp.svg" alt="" width="28" height="28" aria-hidden="true">
@@ -70,7 +69,8 @@
           <div class="bloco-icone"><img src="assets/icone-pilates.svg" alt="" width="48" height="48" aria-hidden="true"></div>
           <span class="bloco-numero" aria-hidden="true">02</span>
           <h3 id="titulo-pilates">Pilates</h3>
-          <p>Aulas de pilates em grupo, em ambiente acolhedor, para fortalecer e cuidar do corpo.</p>
+          <!-- Texto da ideia 5 (TOQ-DEM-005, F3 resolvida): substitui o T3; texto novo, pendente de validação jurídica. -->
+          <p>Aulas em grupo, em ambiente acolhedor. Um espaço para cuidar do corpo com acompanhamento.</p>
         </article>
 
         <article class="bloco" data-pendencia="P9">
@@ -88,6 +88,37 @@
           <!-- Aviso CA28 (texto aprovado; registro em docs/registro-revisao-textos.md). -->
           <p class="aviso" data-pendencia="P9">A indicação do tratamento depende de avaliação profissional.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- Como falar com a clínica (ideia 1, CA59): lista numerada de exatamente três itens, sem botão.
+         Textos novos (TOQ-DEM-005), pendentes de validação jurídica (CA65). O passo 1 foi escolhido pelo humano. -->
+    <section class="passos secao revelar" aria-labelledby="titulo-passos">
+      <h2 id="titulo-passos">Como falar com a clínica</h2>
+      <ol class="passos-lista" role="list">
+        <li>Toque em 'Entrar em contato'.</li>
+        <li>Conte o que você procura: fisioterapia, pilates ou ondas de choque.</li>
+        <li>A equipe responde e combina os próximos passos.</li>
+      </ol>
+    </section>
+
+    <!-- Perguntas frequentes (ideia 4, CA60): três itens que abrem e fecham sem JavaScript (details e summary).
+         Todos começam fechados. Textos novos, pendentes de validação jurídica (CA65). -->
+    <section class="faq secao revelar" aria-labelledby="titulo-faq">
+      <h2 id="titulo-faq">Perguntas frequentes</h2>
+      <div class="faq-lista">
+        <details>
+          <summary>Qual serviço procurar?<span class="faq-indicador" aria-hidden="true"></span></summary>
+          <p class="faq-resposta">Se estiver em dúvida, converse com a equipe pelo WhatsApp. Ela orienta sobre os serviços da clínica.</p>
+        </details>
+        <details>
+          <summary>As aulas de pilates são em grupo?<span class="faq-indicador" aria-hidden="true"></span></summary>
+          <p class="faq-resposta">Sim.</p>
+        </details>
+        <details>
+          <summary>As ondas de choque servem para qualquer caso?<span class="faq-indicador" aria-hidden="true"></span></summary>
+          <p class="faq-resposta">Não. A indicação depende de avaliação profissional.</p>
+        </details>
       </div>
     </section>
 
@@ -117,12 +148,13 @@
       </div>
 
       <div class="ficha">
+        <h3>Onde estamos</h3>
         <dl class="dados">
           <dt>Endereço</dt>
           <dd>Rua Guararapes, nº 161, Mogi Mirim - SP</dd>
 
           <dt>Horário de funcionamento</dt>
-          <dd>07h00 às 19h00</dd>
+          <dd>Segunda a sexta, 07h00 às 19h00</dd>
         </dl>
 
         <p class="instagram">
