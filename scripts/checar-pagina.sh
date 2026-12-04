@@ -37,17 +37,16 @@ else
   ok "CA14: sem formulário nem campo de entrada"
 fi
 
-# CA15, CA25 e CA26: as únicas imagens permitidas são o logo oficial no cabeçalho,
-# a fachada (com alt próprio) e o selo decorativo com o mesmo logo (alt vazio).
+# CA15, CA25, CA26 e CA34 (v9): as únicas imagens permitidas são o logo oficial no
+# cabeçalho e a fachada HD com alt próprio. Sem selo (DS: não aplicar na v9).
 # Qualquer outra tag de imagem, picture ou svg inline falha.
 TAGS_IMG=$(grep -o -i -E "<img[^>]*>|<picture|<svg" "$PAGINA" | wc -l | tr -d ' ')
 LOGO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt="Logo da Clínica TOQ"' "$PAGINA")
-FACHADA_OK=$(grep -c -E '<img src="assets/fachada-toq\.png" alt="Fachada da Clínica TOQ"' "$PAGINA")
-SELO_OK=$(grep -c -E '<img src="assets/logo-toq-toq\.svg" alt=""' "$PAGINA")
-if [ "$TAGS_IMG" -eq 3 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ] && [ "$SELO_OK" -eq 1 ]; then
-  ok "CA15/CA25/CA26: só logo, fachada e selo oficiais"
+FACHADA_OK=$(grep -c -E '<img src="assets/fachada-toq-hd\.jpg" alt="Fachada da Clínica TOQ"' "$PAGINA")
+if [ "$TAGS_IMG" -eq 2 ] && [ "$LOGO_OK" -eq 1 ] && [ "$FACHADA_OK" -eq 1 ]; then
+  ok "CA15/CA25/CA26/CA34: só logo e fachada HD, sem selo"
 else
-  falha "CA15/CA25/CA26: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK, selo: $SELO_OK)"
+  falha "CA15/CA25/CA26/CA34: imagens fora do previsto (tags: $TAGS_IMG, logo: $LOGO_OK, fachada: $FACHADA_OK)"
 fi
 
 # Decisão 2: nenhum recurso externo carregado pelo navegador
@@ -98,7 +97,8 @@ fi
 
 # CA18: cores e fontes só no bloco :root de styles.css (troca em um único ponto)
 # Remove o bloco :root e procura cor literal ou fonte literal no restante
-RESTO_CSS=$(sed '/^:root {/,/^}/d' styles.css)
+# O bloco @font-face (v9, CA41) declara o nome da fonte e fica fora do :root por necessidade do CSS.
+RESTO_CSS=$(sed -e '/^:root {/,/^}/d' -e '/^@font-face {/,/^}/d' styles.css)
 if echo "$RESTO_CSS" | grep -n -E "#[0-9a-fA-F]{3,8}([^0-9a-fA-F]|$)|rgba?\(|hsla?\(" >/dev/null; then
   falha "CA18: cor literal fora do bloco :root de styles.css"
   echo "$RESTO_CSS" | grep -n -E "#[0-9a-fA-F]{3,8}([^0-9a-fA-F]|$)|rgba?\(|hsla?\("
